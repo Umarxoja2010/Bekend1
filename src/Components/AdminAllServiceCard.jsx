@@ -21,8 +21,9 @@ function AdminAllServiceCard() {
       async function getServiceCard(){
           let fetchData = await fetch(API+"cards");
           let json = await fetchData.json();
+// ⚡ Bolt Performance Optimization: Removed forceUpdate() here
+// since setServiceCard already triggers a React re-render.
           setServiceCard(json.data);
-          forceUpdate()
       }
     async function createServiceCard(e){
       e.preventDefault()
