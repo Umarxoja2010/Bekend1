@@ -12,8 +12,9 @@ function UserPage() {
   async function getUsers (){
     let fetchUsers =await fetch (API+"users")
     let json =await fetchUsers.json()
+// ⚡ Bolt Performance Optimization: Removed forceUpdate() here
+// since setUsers already triggers a React re-render.
 setUsers(json?.data)
-forceUpdate()
   }
 
 
