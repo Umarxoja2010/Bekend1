@@ -22,7 +22,8 @@ function ServiceCard() {
             <h1>Service Card</h1>
         return(
 <div className='serviceCard' key={item?._id}>
-      <img width={40} src={item?.imageLink} alt="" />
+      {/* Optimization: Lazy load image to reduce initial payload and save bandwidth */}
+      <img width={40} src={item?.imageLink} alt="" loading="lazy" />
       <div>
         <h4>{item?.title}</h4>
         <p>{item?.description}</p>
