@@ -19,7 +19,8 @@ async function getData (){
         <p>{about?.description}</p>
         <a href={about?.hyperlink}>Link</a>
       </div>
-      <img src={about?.imageLink} alt="" />
+      {/* Optimization: Lazy load image to reduce initial payload and save bandwidth */}
+      <img src={about?.imageLink} alt="" loading="lazy" />
     </div>
   )
 }

@@ -26,7 +26,8 @@ function AboutCard() {
                     return (
                         <div className='about_card' key={item?._id}>
                             <div className='abou_card2'>
-                                <img src={item?.imageLink} alt="" />
+                                {/* Optimization: Lazy load image to reduce initial payload and save bandwidth */}
+                                <img src={item?.imageLink} alt="" loading="lazy" />
                                 <h3>{item?.numbers}</h3>
                             </div>
                             <h4>{item?.title}</h4>
