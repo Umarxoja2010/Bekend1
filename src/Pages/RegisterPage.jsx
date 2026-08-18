@@ -12,7 +12,8 @@ let pochta =useRef(null)
 let parol =useRef(null)
 useEffect(()=>{
 getUsers()
-})
+// Bolt: Added dependency array to prevent infinite re-renders
+}, [])
 
  async function getUsers(){
   let fetchUsers =await fetch(API+"users")

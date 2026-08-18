@@ -22,7 +22,8 @@ function AdminAllServiceCard() {
           let fetchData = await fetch(API+"cards");
           let json = await fetchData.json();
           setServiceCard(json.data);
-          forceUpdate()
+          // Bolt: Removed forceUpdate() to prevent infinite re-fetch loop
+          // forceUpdate()
       }
     async function createServiceCard(e){
       e.preventDefault()
