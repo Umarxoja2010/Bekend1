@@ -30,7 +30,8 @@ setallServicesCards(json.data)
             {allServicesCards?.map((item)=>{
                 return(
                     <div className="allservice_card" key={item._id}>
-                    <img src={item?.imageLink} alt="" />
+                    {/* Bolt: Added native lazy loading to defer offscreen images and reduce initial payload */}
+                    <img src={item?.imageLink} alt="" loading="lazy" />
                     <h4>{item?.title}</h4>
                     <p>{item?.description}</p>
                 </div>
