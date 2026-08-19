@@ -19,7 +19,8 @@ async function getData (){
         <p>{about?.description}</p>
         <a href={about?.hyperlink}>Link</a>
       </div>
-      <img src={about?.imageLink} alt="" />
+      {/* Bolt: Added native lazy loading to defer offscreen images and reduce initial payload */}
+      <img src={about?.imageLink} alt="" loading="lazy" />
     </div>
   )
 }

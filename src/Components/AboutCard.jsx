@@ -26,7 +26,8 @@ function AboutCard() {
                     return (
                         <div className='about_card' key={item?._id}>
                             <div className='abou_card2'>
-                                <img src={item?.imageLink} alt="" />
+                                {/* Bolt: Added native lazy loading to defer offscreen images and reduce initial payload */}
+                                <img src={item?.imageLink} alt="" loading="lazy" />
                                 <h3>{item?.numbers}</h3>
                             </div>
                             <h4>{item?.title}</h4>
