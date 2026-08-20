@@ -22,7 +22,7 @@ let uprasmi=useRef()
       let fetchData = await fetch(API+"about-us_number");
       let json = await fetchData.json();
       setServiceCard(json.data);
-      forceUpdate()
+      // ⚡ Bolt: Removed forceUpdate() here to prevent infinite loop of network requests
   }
 async function createServiceCard(e){
   e.preventDefault()
