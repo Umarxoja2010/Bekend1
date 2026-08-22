@@ -1,14 +1,13 @@
-import React, { useEffect, useReducer, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { API } from '../Utils/URL'
 
 function AdminAboutNumbers() {
     const[id,setid] =useState("")
 const[findedCard, setFindedCard] =useState("")
   const[serviceCard,setServiceCard]= useState(null)
-  const[ignore,forceUpdate]= useReducer((x)=>x+1,0)
   useEffect (()=>{
       getServiceCard()
-  },[ignore])
+  },[])
 let nomi=useRef()
 let info=useRef()
 let rasmi=useRef()
@@ -22,7 +21,6 @@ let uprasmi=useRef()
       let fetchData = await fetch(API+"about-us_number");
       let json = await fetchData.json();
       setServiceCard(json.data);
-      forceUpdate()
   }
 async function createServiceCard(e){
   e.preventDefault()
@@ -42,14 +40,14 @@ await fetch(API+"about-us_number",{
 nomi.current.value = ""
 info.current.value = ""
 rasmi.current.value = ""
-forceUpdate()
+getServiceCard()
 }
 
 async function deleteServiceCard (e){
   await fetch(API+`about-us_number/${e.target.id}`,{
     method:"DELETE"
   })
-  forceUpdate()
+  getServiceCard()
 }
 let updateFormElem=useRef()
 
@@ -74,7 +72,7 @@ async function updateServiceCard(e){
     body: JSON.stringify(tayyor)
   })
   updateFormElem.current.classList.remove("show_update_form")
-  forceUpdate()
+  getServiceCard()
 }
 
   return (
