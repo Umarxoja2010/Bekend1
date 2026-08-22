@@ -1,19 +1,17 @@
-import React, { useEffect, useReducer, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { API } from '../Utils/URL'
 
 function UserPage() {
-  const [ignor,forceUpdate] =useReducer((x)=>x+1,0)
   const [users,setUsers] = useState(null)
   useEffect(()=>{
   getUsers()
-},[ignor])
+},[])
 
 
   async function getUsers (){
     let fetchUsers =await fetch (API+"users")
     let json =await fetchUsers.json()
 setUsers(json?.data)
-forceUpdate()
   }
 
 
@@ -21,7 +19,7 @@ forceUpdate()
 await fetch(API+`users/${e.target.id}`,{
   method: "DELETE",
 })
-forceUpdate()
+getUsers()
   }
   return (
     <div className='user_wrapper'>
