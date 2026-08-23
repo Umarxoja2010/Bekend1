@@ -1,0 +1,3 @@
+## 2024-10-24 - Infinite Loop Anti-pattern in useEffect Data Fetching
+**Learning:** Calling a state-updating function like `forceUpdate()` inside a data-fetching function triggered by `useEffect` (which lists `forceUpdate`'s trigger state as a dependency) creates an infinite loop of network requests and re-renders.
+**Action:** Remove `forceUpdate()` from initial data fetching calls. Only use `forceUpdate()` in mutation functions (like `create`, `update`, `delete`) to trigger a single re-fetch of the data list. Always ensure `useEffect` dependencies are correctly managed to prevent unnecessary executions.
