@@ -1,0 +1,3 @@
+## 2025-02-18 - Infinite network loops caused by forceUpdate() inside useEffect data fetches
+**Learning:** The codebase contains a recurring anti-pattern where data-fetching functions called inside `useEffect` (which use `ignor` as a dependency for refetching) also call `forceUpdate()` internally. This state mutation causes a continuous infinite loop of re-renders and excessive network requests.
+**Action:** Always check the internal body of data fetching functions when called within a `useEffect` that listens to state mutations (like `forceUpdate` via `useReducer`). Remove any state triggers inside the fetch logic if it's meant to be triggered externally (e.g. only on mount or when explicit actions happen).
