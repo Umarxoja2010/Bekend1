@@ -1,0 +1,3 @@
+## 2024-05-18 - Prevent infinite fetch loop in data fetching
+**Learning:** Calling a state update function (like `forceUpdate` triggered via `useReducer`) inside a data-fetching function triggered by `useEffect` (where the state is also a dependency of the `useEffect`) causes an infinite render and network request loop.
+**Action:** Never update state that is part of the `useEffect` dependencies from within the fetch function itself. Use state updates for mutating data (create, update, delete) to refetch, but avoid it in the initial render loop.
