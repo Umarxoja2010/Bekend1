@@ -13,7 +13,7 @@ function UserPage() {
     let fetchUsers =await fetch (API+"users")
     let json =await fetchUsers.json()
 setUsers(json?.data)
-forceUpdate()
+// ⚡ Bolt: Removed forceUpdate() to prevent infinite fetch loop caused by updating useEffect dependency inside the fetched function
   }
 
 
