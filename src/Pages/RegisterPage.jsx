@@ -12,7 +12,7 @@ let pochta =useRef(null)
 let parol =useRef(null)
 useEffect(()=>{
 getUsers()
-})
+},[]) // Added empty dependency array to prevent infinite re-render loop
 
  async function getUsers(){
   let fetchUsers =await fetch(API+"users")
