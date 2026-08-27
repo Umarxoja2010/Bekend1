@@ -1,0 +1,3 @@
+## 2024-08-27 - Fixed Infinite Re-render Fetch Loops
+**Learning:** Found multiple instances where `useEffect` hooks calling fetch operations either had no dependency array (causing them to run on every render) or were tied to a forced update that fired after every fetch. In React, a missing dependency array in a hook that sets state causes an infinite re-render loop. Calling state update functions (`forceUpdate()`) unconditionally after fetching data inside an effect leads to the same loop.
+**Action:** When working on this codebase, always verify `useEffect` hooks have appropriate dependency arrays (often `[]` for on-mount fetches) and avoid redundant force updates after standard state changes like `setUsers()`.

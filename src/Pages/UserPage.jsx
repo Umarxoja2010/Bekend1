@@ -13,7 +13,7 @@ function UserPage() {
     let fetchUsers =await fetch (API+"users")
     let json =await fetchUsers.json()
 setUsers(json?.data)
-forceUpdate()
+// Removed forceUpdate() to prevent infinite re-render loop
   }
 
 
