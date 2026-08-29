@@ -1,0 +1,3 @@
+## 2024-05-18 - Infinite Re-render from forceUpdate
+**Learning:** Calling a reducer-based `forceUpdate()` inside a fetch function triggered by a `useEffect` that depends on that same reducer causes an infinite loop of network requests and re-renders. Standard React state setters (e.g., `setUsers`) already trigger re-renders, making `forceUpdate` redundant and dangerous in this context.
+**Action:** Always check `useEffect` dependency arrays when dealing with fetch functions. Ensure that state setters inside the effect do not trigger the effect again unless intentionally building a polling mechanism.

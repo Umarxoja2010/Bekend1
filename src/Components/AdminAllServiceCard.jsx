@@ -18,11 +18,11 @@ function AdminAllServiceCard() {
     let uprasmi=useRef()
     
     
+      // ⚡ Bolt: removed forceUpdate() from getServiceCard() to prevent infinite loop of network requests and re-renders
       async function getServiceCard(){
           let fetchData = await fetch(API+"cards");
           let json = await fetchData.json();
           setServiceCard(json.data);
-          forceUpdate()
       }
     async function createServiceCard(e){
       e.preventDefault()

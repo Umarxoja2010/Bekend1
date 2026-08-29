@@ -9,11 +9,11 @@ function UserPage() {
 },[ignor])
 
 
+  // ⚡ Bolt: removed forceUpdate() from getUsers() to prevent infinite loop of network requests and re-renders
   async function getUsers (){
     let fetchUsers =await fetch (API+"users")
     let json =await fetchUsers.json()
 setUsers(json?.data)
-forceUpdate()
   }
 
 
